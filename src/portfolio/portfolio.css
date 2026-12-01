@@ -53,12 +53,12 @@
 .pf-profile dl > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .5rem; align-items: baseline; border-bottom: 1px solid var(--pf-line); padding-block: .65rem; font-size: .94rem; }
 .pf-profile dt, .pf-muted { color: var(--pf-muted); }
 .pf-profile dd { font-weight: 630; }
-.pf-profile .pf-text-link { margin-top: .55rem; }
+.pf-profile-links { display: flex; flex-direction: column; align-items: flex-start; margin-top: .55rem; }
 
 .pf-home-about, .pf-home-projects { border-top: 1px solid var(--pf-line); padding-top: clamp(1.5rem, 3vw, 2.25rem); }
 .pf-home-about { margin-bottom: clamp(1.75rem, 4vw, 3.5rem); }
 .pf-home-about .pf-section-heading { margin-bottom: 1.25rem; }
-#about-me { scroll-margin-top: clamp(1.25rem, 3vw, 2rem); }
+#about-me, #featured-projects { scroll-margin-top: clamp(1.25rem, 3vw, 2rem); }
 @media (prefers-reduced-motion: no-preference) {
   :root:has(.portfolio[data-scroll-to-about]) { scroll-behavior: smooth; }
 }
