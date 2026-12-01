@@ -25,6 +25,7 @@ export type PortfolioProject = {
   period: string;
   context: string;
   preview?: Asset;
+  heroImage?: Asset;
   video?: { file: string; poster: string; description: string };
   demo: ProjectLink;
   store?: ProjectLink;
@@ -145,6 +146,7 @@ export const projects: readonly PortfolioProject[] = [
     slug: "f1-betting", name: "F1 Betting", subtitle: "레이스 베팅 시뮬레이터",
     description: "출전 차량과 날씨를 보고 가상 머니를 건 뒤, 레이스를 실시간으로 지켜보는 웹 게임",
     role: "개인 프로젝트 · 백엔드 및 프론트엔드", period: "2025.11", context: "우아한테크코스 8기 프리코스 오픈미션",
+    heroImage: { src: "f1-demo.gif", alt: "F1 Betting 시연: 로그인 후 출전 차량에 베팅하고 레이스가 진행되는 화면", width: 400, height: 225 },
     demo: { label: "시연 원본", href: "https://github.com/user-attachments/assets/e3bcb1fa-2690-4c8f-86b5-fd6671a42386" },
     repository: f1, readme: `${f1}/blob/main/README.md`,
     stack: ["Java 17", "Spring Boot", "WebSocket(STOMP)", "@Async", "MySQL"],
