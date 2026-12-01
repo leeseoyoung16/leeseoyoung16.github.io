@@ -13,7 +13,7 @@ function ProfileSection({ id, title, heading: Heading, children }: { id: string;
 }
 
 export function AboutSections({ heading }: { heading: Heading }) {
-  const { education, awards, certifications, skills } = profile;
+  const { education, awards, activities, certifications, skills } = profile;
   return (
     <div className="pf-about-sections">
       <ProfileSection id="education" title="Education" heading={heading}>
@@ -23,6 +23,9 @@ export function AboutSections({ heading }: { heading: Heading }) {
       </ProfileSection>
       <ProfileSection id="awards" title="Awards" heading={heading}>
         <ul className="pf-about-list">{awards.map((award) => <li key={award}>{award}</li>)}</ul>
+      </ProfileSection>
+      <ProfileSection id="activities" title="Activities" heading={heading}>
+        <ul className="pf-about-list">{activities.map((item) => <li key={item}>{item}</li>)}</ul>
       </ProfileSection>
       <ProfileSection id="certifications" title="Certifications" heading={heading}>
         <ul className="pf-about-list">{certifications.map((item) => <li key={item}>{item}</li>)}</ul>
