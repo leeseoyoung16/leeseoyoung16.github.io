@@ -6,6 +6,8 @@ import { projectAsset, type PortfolioProject } from "./projects";
 
 export const aboutSectionId = "about-me";
 export const aboutSectionLocation = { pathname: "/", hash: `#${aboutSectionId}` };
+export const projectsSectionId = "featured-projects";
+export const projectsSectionLocation = { pathname: "/", hash: `#${projectsSectionId}` };
 
 export function PortfolioLayout() {
   const { pathname, hash } = useLocation();
@@ -13,18 +15,19 @@ export function PortfolioLayout() {
   const previousPath = useRef(pathname);
   const mainRef = useRef<HTMLElement>(null);
   const atAbout = pathname === "/" && hash === aboutSectionLocation.hash;
+  const atProjects = pathname === "/" && hash === projectsSectionLocation.hash;
 
   useEffect(() => {
-    if (atAbout) {
-      document.getElementById(aboutSectionId)?.focus({ preventScroll: true });
+    if (atAbout || atProjects) {
+      document.getElementById(atAbout ? aboutSectionId : projectsSectionId)?.focus({ preventScroll: true });
     } else if (previousPath.current !== pathname) {
       mainRef.current?.focus({ preventScroll: true });
     }
     previousPath.current = pathname;
-  }, [atAbout, pathname]);
+  }, [atAbout, atProjects, pathname]);
 
   return (
-    <div className="portfolio" data-scroll-to-about={atAbout && navigationType !== "POP" ? "true" : undefined}>
+    <div className="portfolio" data-scroll-to-about={(atAbout || atProjects) && navigationType !== "POP" ? "true" : undefined}>
       <a className="pf-skip" href="#main-content" onClick={(event) => {
         event.preventDefault();
         mainRef.current?.focus();
@@ -34,7 +37,7 @@ export function PortfolioLayout() {
         <div className="pf-wrap pf-header-inner">
           <Link to="/" className="pf-brand" lang="en">{profile.englishName}</Link>
           <nav className="pf-nav" aria-label="주 메뉴" lang="en">
-            <Link to="/" aria-current={pathname === "/" && !atAbout ? "page" : undefined}>Home</Link>
+            <Link to="/" aria-current={pathname === "/" && !atAbout && !atProjects ? "page" : undefined}>Home</Link>
             <Link to={aboutSectionLocation} aria-current={atAbout ? "location" : undefined}>About Me</Link>
             <NavLink to="/projects">Projects</NavLink>
           </nav>
