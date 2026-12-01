@@ -203,7 +203,7 @@ export const projects: readonly PortfolioProject[] = [
   {
     slug: "itda", name: "잇다", subtitle: "Itda", subtitleLang: "en",
     description: "지도에서 동네 가게의 리뷰 미션을 찾고, 사장님의 승인을 받으면 바우처를 받는 서비스",
-    role: "백엔드 개발 · 프론트엔드 협업", period: "2025.08", context: "서버 운영 종료",
+    role: "백엔드 전담 · 프론트엔드 협업", period: "2025.08", context: "서버 운영 종료",
     thumbnail: { src: "itda-thumb.webp", alt: "", width: 640, height: 357 },
     heroImage: { src: "itda-hero.webp", alt: "잇다 소개 이미지: 미션 목록과 지도 화면, 미션 참여부터 리뷰 등록, 사장님 승인, 바우처 발급까지의 흐름", width: 800, height: 450 },
     demo: { label: "기능 시연 (0:48)", href: "https://youtu.be/OWefESpjllQ?t=48" },
