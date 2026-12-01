@@ -91,17 +91,18 @@ export function ProjectList({ items, heading }: { items: readonly PortfolioProje
 }
 
 function ProjectCard({ project, heading: Heading }: { project: PortfolioProject; heading: "h2" | "h3" }) {
-  const { name, subtitle, subtitleLang, preview, description, role, period, context, stack, repository } = project;
+  const { name, subtitle, subtitleLang, preview, thumbnail, description, role, period, context, stack, repository } = project;
   const { pathname } = useLocation();
 
   return (
-    <article className="pf-project-card">
+    <article className={`pf-project-card${thumbnail ? " pf-project-card-with-thumb" : ""}`}>
       {preview && (
         <figure>
           <img className="pf-project-preview" src={projectAsset(preview.src)} alt={preview.alt} width={preview.width} height={preview.height} loading="lazy" decoding="async" />
           {preview.caption && <figcaption className="pf-project-preview-caption">{preview.caption}</figcaption>}
         </figure>
       )}
+      <div className="pf-project-main">
       <div className="pf-project-body">
         <div>
           <Heading className="pf-project-name">{name} <span lang={subtitleLang}>{subtitle}</span></Heading>
@@ -115,6 +116,12 @@ function ProjectCard({ project, heading: Heading }: { project: PortfolioProject;
           </Link>
           <a className="pf-project-action" href={repository} aria-label={`${name} GitHub`}>GitHub<ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
+      </div>
+      {thumbnail && (
+        <div className="pf-project-thumb" aria-hidden="true">
+          <img src={projectAsset(thumbnail.src)} alt="" width={thumbnail.width} height={thumbnail.height} loading="lazy" decoding="async" />
+        </div>
+      )}
       </div>
       {stack?.length ? <ul className="pf-project-stack" aria-label="프로젝트 기술">{stack.map((item) => <li key={item}>{item}</li>)}</ul> : null}
     </article>
