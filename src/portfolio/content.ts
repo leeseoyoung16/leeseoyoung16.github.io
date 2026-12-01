@@ -2,7 +2,7 @@ export const profile = {
   name: "이서영",
   englishName: "Seoyoung Lee",
   role: "Backend Developer",
-  introduction: "Java와 Spring Boot를 사용하는 백엔드 개발자 이서영입니다. 프로젝트에서 어떤 기술을 왜 선택했고, 문제를 어떻게 해결했는지 정리합니다.",
+  introduction: "AI 기능을 서비스에 녹이고, 배포와 운영까지 직접 해 본 백엔드 개발자입니다.",
   education: {
     university: "계명대학교",
     major: "컴퓨터공학과",
