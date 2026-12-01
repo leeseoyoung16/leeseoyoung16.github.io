@@ -26,6 +26,7 @@ export type PortfolioProject = {
   context: string;
   preview?: Asset;
   heroImage?: Asset;
+  thumbnail?: Asset;
   video?: { file: string; poster: string; description: string };
   demo: ProjectLink;
   store?: ProjectLink;
@@ -55,6 +56,7 @@ export const projects: readonly PortfolioProject[] = [
     slug: "babpul", name: "밥플", subtitle: "Babpul", subtitleLang: "en",
     description: "시간표에서 공강이 겹치는 밥 친구를 찾고, 학식까지 미리 주문하는 캠퍼스 앱",
     role: "PM · 백엔드 리드", period: "2025.09–2026.09", context: "교내 캡스톤디자인 최우수상(2025)·우수상(2026) · Google Play 배포 (현재 서버 운영 종료)",
+    thumbnail: { src: "babpul-thumb.webp", alt: "", width: 640, height: 357 },
     demo: { label: "앱 시연", href: "https://youtu.be/plEzpADk9tQ" },
     store: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bappul.app", note: "서버 운영이 종료되어 지금은 앱 기능을 쓸 수 없어요." },
     repository: babpul, readme: `${babpul}/blob/main/README.md`,
@@ -147,6 +149,7 @@ export const projects: readonly PortfolioProject[] = [
     description: "출전 차량과 날씨를 보고 가상 머니를 건 뒤, 레이스를 실시간으로 지켜보는 웹 게임",
     role: "개인 프로젝트 · 백엔드 및 프론트엔드", period: "2025.11", context: "우아한테크코스 8기 프리코스 오픈미션",
     heroImage: { src: "f1-demo.gif", alt: "F1 Betting 시연: 로그인 후 출전 차량에 베팅하고 레이스가 진행되는 화면", width: 400, height: 225 },
+    thumbnail: { src: "f1-betting-thumb.webp", alt: "", width: 640, height: 357 },
     demo: { label: "시연 원본", href: projectAsset("f1-demo.mp4") },
     repository: f1, readme: `${f1}/blob/main/README.md`,
     stack: ["Java 17", "Spring Boot", "WebSocket(STOMP)", "@Async", "MySQL"],
@@ -201,6 +204,8 @@ export const projects: readonly PortfolioProject[] = [
     slug: "itda", name: "잇다", subtitle: "Itda", subtitleLang: "en",
     description: "지도에서 동네 가게의 리뷰 미션을 찾고, 사장님의 승인을 받으면 바우처를 받는 서비스",
     role: "백엔드 개발 · 프론트엔드 협업", period: "2025.08", context: "서버 운영 종료",
+    thumbnail: { src: "itda-thumb.webp", alt: "", width: 640, height: 357 },
+    heroImage: { src: "itda-hero.webp", alt: "잇다 소개 이미지: 미션 목록과 지도 화면, 미션 참여부터 리뷰 등록, 사장님 승인, 바우처 발급까지의 흐름", width: 800, height: 450 },
     demo: { label: "기능 시연 (0:48)", href: "https://youtu.be/OWefESpjllQ?t=48" },
     repository: itda, readme: `${itda}/blob/master/README.md`,
     stack: ["Java 17", "Spring Boot", "Spring Security 세션 인증", "MySQL", "Gemini API"],
