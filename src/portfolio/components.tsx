@@ -92,6 +92,7 @@ export function ProjectList({ items, heading }: { items: readonly PortfolioProje
 
 function ProjectCard({ project, heading: Heading }: { project: PortfolioProject; heading: "h2" | "h3" }) {
   const { name, subtitle, subtitleLang, preview, description, role, period, context, stack, repository } = project;
+  const { pathname } = useLocation();
 
   return (
     <article className="pf-project-card">
@@ -109,7 +110,7 @@ function ProjectCard({ project, heading: Heading }: { project: PortfolioProject;
           <p className="pf-project-meta">{context}</p>
         </div>
         <div className="pf-project-actions">
-          <Link className="pf-project-action pf-project-action-primary" to={`/projects/${project.slug}`} aria-label={`${name} 상세 보기`}>
+          <Link className="pf-project-action pf-project-action-primary" to={`/projects/${project.slug}`} state={{ from: pathname }} aria-label={`${name} 상세 보기`}>
             상세 보기<ArrowRight size={16} aria-hidden="true" />
           </Link>
           <a className="pf-project-action" href={repository} aria-label={`${name} GitHub`}>GitHub<ArrowUpRight size={16} aria-hidden="true" /></a>
