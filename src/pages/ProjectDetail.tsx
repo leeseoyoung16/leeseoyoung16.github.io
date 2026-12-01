@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Play } from "lucide-react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { PageTitle } from "../portfolio/components";
 import { projectAsset, projects, type FeatureGroup, type ProjectSection } from "../portfolio/projects";
 import NotFound from "./NotFound";
@@ -68,6 +68,10 @@ function DetailSection({ section, id }: { section: ProjectSection; id: string })
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = (location.state as { from?: string } | null)?.from;
+  const back = from === "/" ? { to: "/", label: "홈으로 돌아가기" } : { to: "/projects", label: "프로젝트 목록" };
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <NotFound />;
 
@@ -75,7 +79,19 @@ export default function ProjectDetail() {
   return (
     <article className="pf-detail">
       <PageTitle title={name} />
-      <Link className="pf-text-link" to="/projects"><ArrowLeft size={17} aria-hidden="true" />프로젝트 목록</Link>
+      <Link
+        className="pf-text-link"
+        to={back.to}
+        onClick={(event) => {
+          // 카드에서 들어왔다면 뒤로 가기로 돌아가 이전 페이지의 스크롤 위치를 그대로 복원한다.
+          if (from === "/" || from === "/projects") {
+            event.preventDefault();
+            navigate(-1);
+          }
+        }}
+      >
+        <ArrowLeft size={17} aria-hidden="true" />{back.label}
+      </Link>
       <header className={`pf-case-hero${video || preview ? " pf-case-hero-with-video" : ""}`}>
         <div>
           <h1>{name}</h1>
