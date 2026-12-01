@@ -17,9 +17,10 @@ export const profile = {
   activities: ["멋쟁이사자처럼 대학 13기 수료 (2025)"],
   certifications: ["정보처리기사", "SQLD", "COS Pro Python 1급"],
   skills: [
-    { category: "애플리케이션", items: ["Java", "Spring Boot", "Spring Security"] },
+    { category: "애플리케이션", items: ["Java", "Spring Boot", "Spring Security", "JPA", "WebSocket"] },
     { category: "데이터", items: ["MySQL", "Redis"] },
     { category: "인프라", items: ["Docker", "AWS EC2"] },
+    { category: "AI", items: ["Gemini API"] },
     { category: "버전 관리", items: ["Git", "GitHub"] },
   ],
   contact: {
