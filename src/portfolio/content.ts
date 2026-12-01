@@ -9,7 +9,11 @@ export const profile = {
     graduation: "2027년 2월 졸업 예정",
     gpa: "4.20 / 4.50",
   },
-  awards: ["교내 캡스톤디자인 최우수상"],
+  awards: [
+    "교내 캡스톤디자인 최우수상",
+    "2025 지역혁신 인재양성 연합 페스티발 공모전 AI·DX 산출물 부문 우수상",
+  ],
+  activities: ["멋쟁이사자처럼 대학 13기 수료 (2025)"],
   certifications: ["정보처리기사", "SQLD", "COS Pro Python 1급"],
   skills: [
     { category: "애플리케이션", items: ["Java", "Spring Boot", "Spring Security"] },
