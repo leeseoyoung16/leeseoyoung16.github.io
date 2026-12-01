@@ -85,6 +85,26 @@
 .pf-project-action:hover { background: var(--pf-tint); }
 .pf-project-action-primary { color: white; background: var(--pf-blue); }
 .pf-project-action-primary:hover { background: #203c7a; }
+/* 카드 전체를 상세 보기 링크로 쓰고, 마우스를 올리거나 누르면 강조한다. */
+.pf-project-card { position: relative; background: var(--pf-paper); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background-color .15s ease; }
+.pf-project-card .pf-project-action-primary::after { position: absolute; inset: 0; border-radius: 6px; content: ""; }
+.pf-project-card .pf-project-actions a:not(.pf-project-action-primary) { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .pf-project-card:hover { border-color: var(--pf-blue); box-shadow: 0 12px 28px -14px rgba(41, 73, 143, .4); transform: translateY(-3px); }
+  .pf-project-card:hover .pf-project-thumb img { transform: scale(1.04); }
+}
+.pf-project-card:has(.pf-project-action-primary:focus-visible) { border-color: var(--pf-blue); box-shadow: 0 0 0 3px rgba(41, 73, 143, .25); }
+.portfolio .pf-project-card .pf-project-action-primary:focus-visible { outline-offset: 2px; }
+.pf-project-card:has(.pf-project-action-primary:active) { border-color: var(--pf-blue); background: var(--pf-tint); box-shadow: 0 0 0 3px rgba(41, 73, 143, .2); transform: translateY(0); }
+.pf-project-card-with-thumb .pf-project-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 20rem); align-items: center; gap: clamp(1.25rem, 4vw, 2.5rem); }
+.pf-project-card-with-thumb .pf-project-body { flex-direction: column; align-items: flex-start; padding-top: 0; }
+.pf-project-card-with-thumb .pf-project-body > div:first-child { flex: none; }
+.pf-project-thumb { overflow: hidden; border: 1px solid var(--pf-line); border-radius: 4px; }
+.pf-project-thumb img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-project-card, .pf-project-thumb img { transition: none; }
+  .pf-project-card:hover, .pf-project-card:hover .pf-project-thumb img { transform: none; }
+}
 .pf-project-stack { margin-top: 1.25rem; padding-top: .95rem; border-top: 1px solid var(--pf-line); color: var(--pf-muted); }
 .pf-project-stack li + li::before { content: '·'; margin-inline-end: .75rem; }
 
@@ -163,6 +183,8 @@
   .pf-hero { grid-template-columns: minmax(0, 1fr); }
   .pf-profile { max-width: 31rem; }
   .pf-case-hero-with-video, .pf-case-with-links, .pf-features-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-project-card-with-thumb .pf-project-main { grid-template-columns: minmax(0, 1fr); }
+  .pf-project-thumb { order: -1; }
 }
 
 @media (max-width: 33rem) {
