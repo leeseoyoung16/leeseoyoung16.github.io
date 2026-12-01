@@ -2,7 +2,7 @@ export const profile = {
   name: "이서영",
   englishName: "Seoyoung Lee",
   role: "Backend Developer",
-  introduction: "AI 기능을 서비스에 녹이고, 배포와 운영까지 직접 해 본 백엔드 개발자입니다.",
+  introduction: "AI 기능을 서비스에 녹이고, 배포까지 직접 해 본 백엔드 개발자입니다.",
   education: {
     university: "계명대학교",
     major: "컴퓨터공학과",
