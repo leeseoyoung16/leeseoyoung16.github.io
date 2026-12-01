@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import { AboutSections } from "../portfolio/AboutSections";
-import { aboutSectionId, aboutSectionLocation, ContactLinks, PageTitle, ProjectList } from "../portfolio/components";
+import { aboutSectionId, aboutSectionLocation, ContactLinks, PageTitle, ProjectList, projectsSectionId, projectsSectionLocation } from "../portfolio/components";
 import { profile } from "../portfolio/content";
 import { projects } from "../portfolio/projects";
 
@@ -23,7 +23,10 @@ export default function Home() {
             <div><dt>데이터</dt><dd>MySQL / Redis</dd></div>
             <div><dt>전공</dt><dd>{profile.education.university} {profile.education.major}</dd></div>
           </dl>
-          <Link className="pf-text-link" to={aboutSectionLocation}><span lang="en">About Me</span><ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className="pf-profile-links">
+            <Link className="pf-text-link" to={aboutSectionLocation}><span lang="en">About Me</span><ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link className="pf-text-link" to={projectsSectionLocation}><span lang="en">Projects</span><ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
         </aside>
       </section>
       <section className="pf-home-about" aria-labelledby={aboutSectionId}>
@@ -32,9 +35,9 @@ export default function Home() {
         </div>
         <AboutSections heading="h3" />
       </section>
-      <section className="pf-home-projects" aria-labelledby="projects-title">
+      <section className="pf-home-projects" aria-labelledby={projectsSectionId}>
         <div className="pf-section-heading">
-          <h2 id="projects-title">대표 프로젝트</h2>
+          <h2 id={projectsSectionId} tabIndex={-1}>대표 프로젝트</h2>
           <Link className="pf-text-link" to="/projects">전체 프로젝트<ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ProjectList items={projects} heading="h3" />
