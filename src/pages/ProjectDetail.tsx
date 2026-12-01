@@ -75,7 +75,8 @@ export default function ProjectDetail() {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <NotFound />;
 
-  const { name, subtitle, subtitleLang, description, role, period, context, preview, video, demo, store, repository, readme, stack, overview, features, sections } = project;
+  const { name, subtitle, subtitleLang, description, role, period, context, preview, heroImage, video, demo, store, repository, readme, stack, overview, features, sections } = project;
+  const image = heroImage ?? preview;
   return (
     <article className="pf-detail">
       <PageTitle title={name} />
@@ -92,7 +93,7 @@ export default function ProjectDetail() {
       >
         <ArrowLeft size={17} aria-hidden="true" />{back.label}
       </Link>
-      <header className={`pf-case-hero${video || preview ? " pf-case-hero-with-video" : ""}`}>
+      <header className={`pf-case-hero${video || image ? " pf-case-hero-with-video" : ""}`}>
         <div>
           <h1>{name}</h1>
           <p className="pf-case-subtitle" lang={subtitleLang}>{subtitle}</p>
@@ -111,10 +112,10 @@ export default function ProjectDetail() {
             <video controls preload="none" playsInline width={400} height={226} src={projectAsset(video.file)} poster={projectAsset(video.poster)} aria-label={`${name} 시연 영상`} aria-describedby="demo-caption" />
             <figcaption id="demo-caption">{video.description} <a href={demo.href}>{demo.label}</a></figcaption>
           </figure>
-        ) : preview && (
+        ) : image && (
           <figure className="pf-case-demo">
-            <img className="pf-project-preview" src={projectAsset(preview.src)} alt={preview.alt} width={preview.width} height={preview.height} decoding="async" />
-            {preview.caption && <figcaption>{preview.caption}</figcaption>}
+            <img className="pf-project-preview" src={projectAsset(image.src)} alt={image.alt} width={image.width} height={image.height} decoding="async" />
+            {image.caption && <figcaption>{image.caption}</figcaption>}
           </figure>
         )}
       </header>
