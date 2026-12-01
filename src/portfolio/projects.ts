@@ -53,7 +53,7 @@ export const projects: readonly PortfolioProject[] = [
   {
     slug: "babpul", name: "밥플", subtitle: "Babpul", subtitleLang: "en",
     description: "시간표에서 공강이 겹치는 밥 친구를 찾고, 학식까지 미리 주문하는 캠퍼스 앱",
-    role: "PM · 백엔드 리드", period: "2025.09–2026.09", context: "교내 캡스톤디자인 경진대회 최우수상 · Google Play 배포 (현재 서버 운영 종료)",
+    role: "PM · 백엔드 리드", period: "2025.09–2026.09", context: "교내 캡스톤디자인 최우수상(2025)·우수상(2026) · Google Play 배포 (현재 서버 운영 종료)",
     demo: { label: "앱 시연", href: "https://youtu.be/plEzpADk9tQ" },
     store: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bappul.app", note: "서버 운영이 종료되어 지금은 앱 기능을 쓸 수 없어요." },
     repository: babpul, readme: `${babpul}/blob/main/README.md`,
