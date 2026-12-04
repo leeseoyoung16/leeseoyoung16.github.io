@@ -127,9 +127,10 @@ export const projects: readonly PortfolioProject[] = [
         ],
       },
       {
-        title: "점심시간에 주문이 몰리면 주문 번호가 겹칠까?",
-        intro: "주문 번호(A-12)는 가게별로 매일 1번부터 매깁니다. 기존에는 MAX(번호) + 1로 정해서, 두 주문이 저장 전에 같은 값을 읽으면 같은 번호를 받았습니다. 테스트로 재현하자 동시에 들어온 두 주문이 모두 A-1을 받았습니다.",
+        title: "가게별 일일 주문 번호를 겹치지 않게 발급하기",
+        intro: "주문 번호(A-12)는 가게별로 매일 1번부터 매기는 번호라 DB 자동 증가 값을 그대로 쓸 수 없습니다. 점심시간처럼 한 가게에 주문이 몰리는 상황을 기준으로 발급 방식을 정했습니다.",
         points: [
+          { label: "MAX + 1 대신 번호 행", text: "저장된 최대 번호에 1을 더하면, 저장 전에 같은 값을 읽은 두 주문이 같은 번호를 받습니다. 이 경우를 테스트로 재현해 비교 기준으로 남겼습니다." },
           { label: "번호 행에 락", text: "가게·날짜별로 마지막 번호를 저장하는 행을 두고, 이 행에 쓰기 락을 건 뒤 1씩 올립니다. 다른 가게의 주문끼리는 서로 기다리지 않습니다." },
           { label: "그날 첫 주문", text: "아직 없는 행에 바로 락을 걸면 MySQL 갭 락 때문에 서로 기다릴 수 있어, 먼저 락 없이 확인하고 행은 별도 트랜잭션으로 만듭니다." },
           { label: "안전장치", text: "(가게, 날짜, 번호) 유니크 제약을 추가하고, 영업 중 배포돼도 오늘 주문의 최대 번호부터 이어서 발급합니다." },
@@ -139,25 +140,16 @@ export const projects: readonly PortfolioProject[] = [
         ],
       },
       {
-        title: "콜백 주소만 알면 남의 주문을 환불시킬 수 있다면?",
-        intro: "카카오페이가 다시 호출하는 콜백 주소(/payment/cancel, /payment/fail)는 로그인 없이 열려 있습니다. 그런데 결제 화면 취소용 콜백이 실제 환불까지 처리해서, 주문 ID만 알면 결제 완료된 남의 주문을 환불시킬 수 있었습니다.",
+        title: "결제 상태를 바꾸는 네 경로에 규칙 정하기",
+        intro: "결제 상태는 카카오페이 콜백, 사용자 취소, 운영자 취소, 미수락 주문 자동 취소 네 곳에서 바뀝니다. 경로마다 따로 처리하면 주문 상태와 결제 상태가 어긋날 수 있어, 어느 경로가 어떤 상태를 바꿀 수 있는지 정했습니다.",
         points: [
-          { label: "콜백", text: "아직 승인되지 않은 결제만 정리합니다. 결제 완료 주문에 콜백이 와도 상태를 바꾸지 않습니다." },
-          { label: "환불", text: "실제 환불은 로그인한 사용자의 취소나 운영자 처리처럼 서버 안에서만 호출됩니다." },
-        ],
-        links: [
-          { label: "결제 실패·콜백 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/payment/PaymentServiceFailureTest.java`, note: "콜백으로 환불되지 않는지, 외부 API 실패·중복 환불에도 상태가 맞는지 검증" },
-        ],
-      },
-      {
-        title: "결제한 주문을 취소하면 돈도 돌려받을까?",
-        intro: "사용자나 운영자가 결제 완료 주문을 취소해도 주문 상태만 바뀌고 환불은 되지 않았습니다.",
-        points: [
-          { label: "취소와 환불을 함께", text: "취소할 때 카카오페이 환불을 함께 처리하고, 환불이 실패하면 취소도 롤백해 결제 완료 상태로 남깁니다." },
+          { label: "로그인 없는 콜백", text: "콜백 주소는 외부에서 호출되는 공개 주소라, 아직 승인되지 않은 결제만 정리합니다. 결제가 끝난 주문의 상태는 바꾸지 않습니다." },
+          { label: "환불은 한 곳에서", text: "실제 환불은 서버 내부의 refund()에서만 처리하고, 세 가지 취소 경로가 모두 이를 호출합니다. 환불이 실패하면 취소도 롤백해 결제 완료 상태로 남깁니다." },
           { label: "취소와 수락이 동시에", text: "주문 행에 쓰기 락을 걸어 먼저 처리된 요청만 반영합니다. “환불됐는데 조리 중”인 주문이 생기지 않습니다." },
         ],
         links: [
-          { label: "주문 취소·환불 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/order/OrderCancelRefundTest.java`, note: "수정 전 코드에서 실패하던 6건 통과, 동시 요청은 항상 한쪽 결과로만 끝나는지 검증" },
+          { label: "결제 콜백·환불 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/payment/PaymentServiceFailureTest.java`, note: "결제 완료 주문에 콜백이 와도 상태가 그대로인지, 외부 API 실패·중복 환불에도 상태가 맞는지 검증" },
+          { label: "주문 취소·환불 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/order/OrderCancelRefundTest.java`, note: "취소와 수락을 동시에 보내도 항상 한쪽 결과로만 끝나는지 검증" },
         ],
       },
       {
