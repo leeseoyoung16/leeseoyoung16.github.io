@@ -127,6 +127,40 @@ export const projects: readonly PortfolioProject[] = [
         ],
       },
       {
+        title: "점심시간에 주문이 몰리면 주문 번호가 겹칠까?",
+        intro: "주문 번호(A-12)는 가게별로 매일 1번부터 매깁니다. 기존에는 MAX(번호) + 1로 정해서, 두 주문이 저장 전에 같은 값을 읽으면 같은 번호를 받았습니다. 테스트로 재현하자 동시에 들어온 두 주문이 모두 A-1을 받았습니다.",
+        points: [
+          { label: "번호 행에 락", text: "가게·날짜별로 마지막 번호를 저장하는 행을 두고, 이 행에 쓰기 락을 건 뒤 1씩 올립니다. 다른 가게의 주문끼리는 서로 기다리지 않습니다." },
+          { label: "그날 첫 주문", text: "아직 없는 행에 바로 락을 걸면 MySQL 갭 락 때문에 서로 기다릴 수 있어, 먼저 락 없이 확인하고 행은 별도 트랜잭션으로 만듭니다." },
+          { label: "안전장치", text: "(가게, 날짜, 번호) 유니크 제약을 추가하고, 영업 중 배포돼도 오늘 주문의 최대 번호부터 이어서 발급합니다." },
+        ],
+        links: [
+          { label: "주문 번호 동시성 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/order/sequence/DailyOrderNumberConcurrencyTest.java`, note: "그날 첫 주문 10건, 주문이 있는 날 20건을 동시에 보내도 번호가 겹치지 않는지 검증" },
+        ],
+      },
+      {
+        title: "콜백 주소만 알면 남의 주문을 환불시킬 수 있다면?",
+        intro: "카카오페이가 다시 호출하는 콜백 주소(/payment/cancel, /payment/fail)는 로그인 없이 열려 있습니다. 그런데 결제 화면 취소용 콜백이 실제 환불까지 처리해서, 주문 ID만 알면 결제 완료된 남의 주문을 환불시킬 수 있었습니다.",
+        points: [
+          { label: "콜백", text: "아직 승인되지 않은 결제만 정리합니다. 결제 완료 주문에 콜백이 와도 상태를 바꾸지 않습니다." },
+          { label: "환불", text: "실제 환불은 로그인한 사용자의 취소나 운영자 처리처럼 서버 안에서만 호출됩니다." },
+        ],
+        links: [
+          { label: "결제 실패·콜백 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/payment/PaymentServiceFailureTest.java`, note: "콜백으로 환불되지 않는지, 외부 API 실패·중복 환불에도 상태가 맞는지 검증" },
+        ],
+      },
+      {
+        title: "결제한 주문을 취소하면 돈도 돌려받을까?",
+        intro: "사용자나 운영자가 결제 완료 주문을 취소해도 주문 상태만 바뀌고 환불은 되지 않았습니다.",
+        points: [
+          { label: "취소와 환불을 함께", text: "취소할 때 카카오페이 환불을 함께 처리하고, 환불이 실패하면 취소도 롤백해 결제 완료 상태로 남깁니다." },
+          { label: "취소와 수락이 동시에", text: "주문 행에 쓰기 락을 걸어 먼저 처리된 요청만 반영합니다. “환불됐는데 조리 중”인 주문이 생기지 않습니다." },
+        ],
+        links: [
+          { label: "주문 취소·환불 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/order/OrderCancelRefundTest.java`, note: "수정 전 코드에서 실패하던 6건 통과, 동시 요청은 항상 한쪽 결과로만 끝나는지 검증" },
+        ],
+      },
+      {
         title: "다섯 서비스와 Eureka",
         intro: "PM·백엔드 리드로서 모놀리식 서버를 MSA로 전환하고, 다섯 업무 서비스와 Eureka를 Docker Compose로 묶어 AWS EC2에 배포했습니다.",
         architecture: {
