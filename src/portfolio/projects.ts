@@ -61,7 +61,7 @@ export const projects: readonly PortfolioProject[] = [
     demo: { label: "앱 시연", href: "https://youtu.be/plEzpADk9tQ" },
     store: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.bappul.app", note: "서버 운영이 종료되어 지금은 앱 기능을 쓸 수 없어요." },
     repository: babpul, readme: `${babpul}/blob/main/README.md`,
-    stack: ["Java 17", "Spring Boot", "Spring Cloud Eureka", "OpenFeign", "MySQL", "Redis", "Docker Compose", "AWS EC2"],
+    stack: ["Java 17", "Spring Boot", "Spring Cloud Eureka", "OpenFeign", "MySQL", "Redis", "Docker Compose", "AWS EC2", "k6"],
     overview: "혼자 밥 먹기 아쉬운 학생은 공강이 겹치는 친구를 찾고, 줄 서기 싫은 학생은 학식을 미리 주문해 픽업합니다. 학식당 운영자는 메뉴·공지·영업 시간과 들어온 주문을 한곳에서 관리합니다.",
     features: [
       {
@@ -134,9 +134,24 @@ export const projects: readonly PortfolioProject[] = [
           { label: "번호 행에 락", text: "가게·날짜별로 마지막 번호를 저장하는 행을 두고, 이 행에 쓰기 락을 건 뒤 1씩 올립니다. 다른 가게의 주문끼리는 서로 기다리지 않습니다." },
           { label: "그날 첫 주문", text: "아직 없는 행에 바로 락을 걸면 MySQL 갭 락 때문에 서로 기다릴 수 있어, 먼저 락 없이 확인하고 행은 별도 트랜잭션으로 만듭니다." },
           { label: "안전장치", text: "(가게, 날짜, 번호) 유니크 제약을 추가하고, 영업 중 배포돼도 오늘 주문의 최대 번호부터 이어서 발급합니다." },
+          { label: "부하 테스트로 확인", text: "k6로 초당 20건씩 2분 동안 주문을 보냈습니다. MAX + 1 방식은 에러율이 0%였지만 1,820건 중 293건(약 16%)이 이미 나간 번호를 다시 받았습니다. 바꾼 방식은 같은 조건에서 1,821건이 모두 다른 번호를 받았습니다." },
         ],
         links: [
           { label: "주문 번호 동시성 테스트", href: `${babpul}/blob/main/${payPath}/test/java/com/babpul/orderservice/order/sequence/DailyOrderNumberConcurrencyTest.java`, note: "그날 첫 주문 10건, 주문이 있는 날 20건을 동시에 보내도 번호가 겹치지 않는지 검증" },
+        ],
+      },
+      {
+        title: "점심시간에 주문이 몰리면 어디서 먼저 느려질까?",
+        intro: "학식당 좌석 수와 식사 시간을 직접 세어 점심 주문량을 추산하고, 리틀의 법칙으로 예상 동시 사용자를 약 100명으로 잡았습니다. 실제 한계를 찾기 위해 150명에서 800명까지 올려 측정했습니다.",
+        points: [
+          { label: "측정 방법", text: "학생 2,000명과 지난 주문 15만 건을 넣은 DB에 k6로 매장 목록 → 메뉴 → 장바구니 → 주문 → 진행 중 주문 흐름을 재현했습니다. 로컬 Docker Compose 환경에서 측정했고, 카카오페이·FCM 같은 외부 호출은 막았습니다." },
+          { label: "병목", text: "약 560명부터 주문 생성 p95가 500ms를 넘었고, MySQL CPU는 최대 약 700%(8코어 중 7코어)까지 올랐습니다. 실행 계획을 확인하니 장바구니 조회, 진행 중 주문 조회, 30초마다 도는 주문 스케줄러가 인덱스 없이 16만~18만 행을 모두 읽고 있었습니다." },
+          { label: "인덱스 추가", text: "조회 조건에 맞춰 cart(user_id, status), orders(user_id, status), orders(status) 인덱스를 추가했습니다. 행이 몇십 개뿐인 매장·메뉴 테이블에는 추가하지 않았습니다." },
+          { label: "결과", text: "같은 조건에서 주문 생성 p95가 3.98초에서 85ms로, 진행 중 주문 조회는 3.77초에서 25ms로 줄었습니다. p95 500ms를 지키는 동시 사용자는 약 560명에서 측정 상한인 800명까지 늘었고, MySQL CPU 최대치는 약 700%에서 73%로 내려갔습니다. 에러율은 두 번 모두 0%였습니다." },
+        ],
+        links: [
+          { label: "인덱스 추가 커밋", href: `${babpul}/commit/92a2a7348ae5aa76bdf4dc24203ce44c5cd24715`, note: "로컬 측정이라 절대값보다 전후 차이로 봐 주세요." },
+          { label: "README 부하 테스트 결과", href: `${babpul}?tab=readme-ov-file#6-점심시간에-주문이-몰리면-어디서-먼저-느려질까` },
         ],
       },
       {
