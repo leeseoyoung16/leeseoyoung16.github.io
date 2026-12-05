@@ -145,6 +145,14 @@
 .pf-case-copy > :not(:first-child) { margin-top: 1rem; }
 .pf-case-points dt, .pf-case-flow strong { font-weight: 700; }
 .pf-case-flow { padding-inline-start: 1.5rem; list-style: decimal; }
+.pf-case-metrics { width: 100%; max-width: 34rem; border-collapse: collapse; border: 1px solid var(--pf-line); font-variant-numeric: tabular-nums; }
+.pf-case-metrics caption { caption-side: top; text-align: start; padding-bottom: .4rem; color: var(--pf-muted); font-size: .84rem; }
+.pf-case-metrics th, .pf-case-metrics td { padding: .5rem .75rem; border-top: 1px solid var(--pf-line); text-align: end; white-space: nowrap; }
+.pf-case-metrics thead th, .pf-case-metrics thead td { border-top: 0; background: var(--pf-tint); color: var(--pf-muted); font-size: .8rem; font-weight: 650; }
+.pf-case-metrics tbody th { text-align: start; font-weight: 600; white-space: normal; }
+.pf-case-metrics tbody td { color: var(--pf-muted); }
+.pf-case-metrics td[aria-hidden] { padding-inline: 0; }
+.pf-case-metrics tbody td:last-child { color: var(--pf-blue); font-weight: 750; }
 .pf-case-flow li { padding-inline-start: .3rem; }
 .pf-case-flow li::marker { color: var(--pf-blue); font-variant-numeric: tabular-nums; font-weight: 700; }
 .pf-case-links { padding: .9rem 1.05rem; border: 1px solid var(--pf-line); border-radius: 4px; background: var(--pf-tint); }

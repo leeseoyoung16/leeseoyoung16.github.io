@@ -41,7 +41,7 @@ function Features({ overview, features }: { overview: string; features: readonly
 }
 
 function DetailSection({ section, id }: { section: ProjectSection; id: string }) {
-  const { title, intro, quote, points, flow, architecture, links } = section;
+  const { title, intro, quote, points, flow, metrics, architecture, links } = section;
   return (
     <section className="pf-case" aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
@@ -50,6 +50,15 @@ function DetailSection({ section, id }: { section: ProjectSection; id: string })
           {intro && <p>{intro}</p>}
           {quote && <blockquote>“{quote}”</blockquote>}
           {points && <dl className="pf-case-points">{points.map(({ label, text }) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
+          {metrics && (
+            <table className="pf-case-metrics">
+              <caption>{metrics.caption}</caption>
+              <thead><tr><td /><th scope="col">{metrics.before}</th><td aria-hidden="true" /><th scope="col">{metrics.after}</th></tr></thead>
+              <tbody>{metrics.rows.map(({ label, before, after }) => (
+                <tr key={label}><th scope="row">{label}</th><td>{before}</td><td aria-hidden="true">→</td><td>{after}</td></tr>
+              ))}</tbody>
+            </table>
+          )}
           {flow && <ol className="pf-case-flow">{flow.map(({ label, text }) => <li key={label}><strong>{label}</strong><p>{text}</p></li>)}</ol>}
           {architecture && <Architecture architecture={architecture} />}
         </div>
