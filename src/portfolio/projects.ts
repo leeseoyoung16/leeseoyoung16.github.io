@@ -102,32 +102,6 @@ export const projects: readonly PortfolioProject[] = [
     ],
     sections: [
       {
-        title: "대화로 메뉴와 공지 관리하기",
-        intro: "MVP 시연에서 식당 운영자가 메뉴 하나를 수정하려고 여러 화면을 오가는 모습을 봤습니다. 이를 계기로 메뉴와 공지를 대화로 관리하는 기능을 만들었습니다.",
-        quote: "돈가스 가격을 5,500원으로 바꿔줘",
-        points: [
-          { label: "가격만 변경", text: "서버가 현재 메뉴를 읽고 요청받은 가격만 반영합니다. 메뉴 이름과 조리 시간은 기존 값을 유지합니다." },
-          { label: "로그인한 가게만 변경", text: "로그인 정보로 확인한 가게와 대상 메뉴의 소속을 대조합니다. 소속이 다르면 변경을 거절합니다. 공지도 같은 방식으로 소속을 확인합니다." },
-        ],
-        links: [
-          { label: "부분 수정 테스트", href: `${babpul}/blob/main/${aiPath}/test/java/com/babpul/storeaiservice/aiagent/PartialUpdateMergerTest.java#L35-L43`, note: "가격만 바꾼 뒤 이름과 조리 시간이 보존되는지 확인" },
-          { label: "가게 소속 검증 코드", href: `${babpul}/blob/${ownerCommit}/${aiPath}/main/java/com/babpul/storeaiservice/aiagent/AgentService.java#L171-L182`, note: "로그인한 가게와 메뉴 소속이 일치하는지 확인" },
-          { label: "소속 검증 변경 및 테스트", href: `${babpul}/commit/${ownerCommit}` },
-        ],
-      },
-      {
-        title: "같은 주문의 승인 요청이 동시에 도착하면?",
-        intro: "두 요청이 동시에 결제 대기 상태를 읽으면 카카오페이 승인 API를 중복 호출할 수 있습니다. 결제 레코드에 비관적 쓰기 락을 얻은 뒤 상태를 확인하도록 순서를 정했습니다.",
-        points: [
-          { label: "첫 번째 요청", text: "쓰기 락을 먼저 얻고 결제와 주문 상태를 확인한 뒤, 카카오페이 승인을 한 번 호출합니다." },
-          { label: "뒤따른 요청", text: "락을 얻은 뒤 이미 승인된 상태를 읽고, 승인 API를 다시 호출하지 않고 거절합니다." },
-        ],
-        links: [
-          { label: "승인 로직과 동시성 테스트 변경", href: `${babpul}/commit/${payCommit}` },
-          { label: "동시 승인 요청 테스트", href: `${babpul}/blob/${payCommit}/${payPath}/test/java/com/bappul/orderservice/payment/PaymentServiceConcurrencyTest.java#L91-L138`, note: "동시 요청 두 건 중 한 건 성공, 한 건 거절, 외부 승인 호출은 한 번인지 검증" },
-        ],
-      },
-      {
         title: "점심시간에 주문이 몰려도 주문 번호가 겹치지 않게",
         intro: "픽업할 때 직원이 화면의 주문 번호(A-12)를 확인하므로, 알아보기 쉽게 가게별로 매일 1번부터 매깁니다. 주문이 몰리면 동시 요청이 같은 번호를 받을 수 있어 발급 방식을 정했습니다.",
         points: [
@@ -171,6 +145,32 @@ export const projects: readonly PortfolioProject[] = [
         links: [
           { label: "인덱스 추가 커밋", href: `${babpul}/commit/92a2a7348ae5aa76bdf4dc24203ce44c5cd24715`, note: "로컬 측정이라 절대값보다 전후 차이로 봐 주세요." },
           { label: "README 부하 테스트 결과", href: `${babpul}?tab=readme-ov-file#6-점심시간에-주문이-몰리면-어디서-먼저-느려질까` },
+        ],
+      },
+      {
+        title: "대화로 메뉴와 공지 관리하기",
+        intro: "MVP 시연에서 식당 운영자가 메뉴 하나를 수정하려고 여러 화면을 오가는 모습을 봤습니다. 이를 계기로 메뉴와 공지를 대화로 관리하는 기능을 만들었습니다.",
+        quote: "돈가스 가격을 5,500원으로 바꿔줘",
+        points: [
+          { label: "가격만 변경", text: "서버가 현재 메뉴를 읽고 요청받은 가격만 반영합니다. 메뉴 이름과 조리 시간은 기존 값을 유지합니다." },
+          { label: "로그인한 가게만 변경", text: "로그인 정보로 확인한 가게와 대상 메뉴의 소속을 대조합니다. 소속이 다르면 변경을 거절합니다. 공지도 같은 방식으로 소속을 확인합니다." },
+        ],
+        links: [
+          { label: "부분 수정 테스트", href: `${babpul}/blob/main/${aiPath}/test/java/com/babpul/storeaiservice/aiagent/PartialUpdateMergerTest.java#L35-L43`, note: "가격만 바꾼 뒤 이름과 조리 시간이 보존되는지 확인" },
+          { label: "가게 소속 검증 코드", href: `${babpul}/blob/${ownerCommit}/${aiPath}/main/java/com/babpul/storeaiservice/aiagent/AgentService.java#L171-L182`, note: "로그인한 가게와 메뉴 소속이 일치하는지 확인" },
+          { label: "소속 검증 변경 및 테스트", href: `${babpul}/commit/${ownerCommit}` },
+        ],
+      },
+      {
+        title: "같은 주문의 승인 요청이 동시에 도착하면?",
+        intro: "두 요청이 동시에 결제 대기 상태를 읽으면 카카오페이 승인 API를 중복 호출할 수 있습니다. 결제 레코드에 비관적 쓰기 락을 얻은 뒤 상태를 확인하도록 순서를 정했습니다.",
+        points: [
+          { label: "첫 번째 요청", text: "쓰기 락을 먼저 얻고 결제와 주문 상태를 확인한 뒤, 카카오페이 승인을 한 번 호출합니다." },
+          { label: "뒤따른 요청", text: "락을 얻은 뒤 이미 승인된 상태를 읽고, 승인 API를 다시 호출하지 않고 거절합니다." },
+        ],
+        links: [
+          { label: "승인 로직과 동시성 테스트 변경", href: `${babpul}/commit/${payCommit}` },
+          { label: "동시 승인 요청 테스트", href: `${babpul}/blob/${payCommit}/${payPath}/test/java/com/bappul/orderservice/payment/PaymentServiceConcurrencyTest.java#L91-L138`, note: "동시 요청 두 건 중 한 건 성공, 한 건 거절, 외부 승인 호출은 한 번인지 검증" },
         ],
       },
       {
